@@ -9,6 +9,7 @@
 #include <fstream>
 #include <cctype>
 #include <limits>
+#include <string>
 using namespace std;
 
 const string COURSE_FILE = "courses.txt";
@@ -33,6 +34,22 @@ const int GPA_SUMMARY = 3;
 const int TERM_PLANNER = 4;
 const int SAVE_AND_QUIT = 5;
 
+int load_ courses(string codes[], int hours[]. string grades[], int *skipped);
+string to_upper(string text);
+int read_int(int low, int high);
+int is_valid_grade(string grade);
+int grade_points(string grade);
+int counts_in_gpa(string grade);
+void show_transcript(const string codes[], const int hours[], const string grades[], int count);
+int add_courses(string codes[], int hours[], string grades[], int count);
+double calculate_totals(const int hours[], const string grades[], int count, int *quality_points, int *hours_attempted, int *hours_in_progress);
+void show_gpa_summary(const int hours[], const string grades[], int count);
+void run_term_planner(const int hours[], const string grades[], int count);
+void save_data(const string codes[], const int hours[], const string grades[], int count);
 
+int main (void)
+{
+
+}
 
 
