@@ -200,7 +200,7 @@ void show_transcript(const string codes[], const int hours[], const string grade
 		if (counts_in_gpa(grades[i]))
 			cout << setw(16) << hours[i] * grade_points(grades[i]) << "\n";
 		else
-			cout << setw(16) "--" << "\n";
+			cout << setw(16) << "--" << "\n";
 	}
 }
 
@@ -279,7 +279,7 @@ double calculate_totals(const int hours[], const string grades[], int count, int
 			*quality_points += hours[i] * grade_points(grades[i]);
 			*hours_attempted += hours[i];
 		}
-		if (grades[i] == IM_PROGRESS)
+		if (grades[i] == IN_PROGRESS)
 			*hours_in_progress += hours[i];
 	}
 
