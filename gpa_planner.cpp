@@ -71,7 +71,7 @@ int main (void)
 		cout << "2. Add a course\n";
 		cout << "3. GPA Summary\n";
 		cout << "4. Term planner\n";
-		cout << "5. Save and quit\\n";
+		cout << "5. Save and quit\n";
 		cout << "Enter your choice(1-5): ";
 		choice = read_int(1, 5);
 
@@ -306,7 +306,64 @@ void show_gpa_summary(const int hours[], const string grades[], int count)
 		cout << "GPA: No GPA yet. No completed courses count in the GPA.\n";
 }
 
+void run_term_planner(const int hours[], const string grades[], int count)
+{
+	int quality_points, hours_attempted, hours_in_progress;
+	double gpa, target, needed;
+	char letter;
+	int i;
 
+	gpa = calculate_totals(hours, grades, count, &quality_points, &hours_attempted, &hours_in_progress);
+
+	if (hours_in_progress == 0) {
+		cout << "\nNo current term courses found. Mark current courses with the grade " << IN_PROGRESS << ".\n";
+		return;
+	}
+
+	cout << fixed << setprecision(1);
+	cout << "\nEnter your target GPA (" << MIN_GPA << "-" << MAX_GPA << "): ";
+	while (!(cin >> target) || target < MIN_GPA || target > MAX_GPA) {
+		cin.clear();
+		cin.ignore(numeric_limits<streamsize>::max(), '\n');
+		cout << "The target must be from " << MIN_GPA << " to " << MAX_GPA << ". Try again: ";
+	}
+
+	const int NUM_GOALS = 3;
+	double goals[NUM_GOALS] = {target, HONORS_GPA, HIGH_HONORS_GPA};
+	string goal_names[NUM_GOALS] = {"Your target", "Honors", "High Honors"};
+
+	if (hours_attempted > 0)
+		cout << "\nCurrent GPA: " << setprecision(2) << gpa << "   Hours in progress: " << hours_in_progress << "\n\n";
+	else
+		cout << "\nCurrent GPA: none yet   Hours in progress: " << hours_in_progress << "\n\n";
+
+	for (i = 0; i < NUM_GOALS; i++) {
+		needed = (goals[i] * (hours_attempted + hours_in_progress) - quality_points) / hours_in_progress;
+
+		cout << setprecision(2) << left << setw(12) << goal_names[i] << right << " (" << goals[i] << "): ";
+
+		if (needed > MAX_GPA + EPSILON) {
+			cout << "Not possible this term (it would take a " << needed << " average).\n";
+		} else if (needed <= EPSILON) {
+			cout << "Guaranteed, whatever grades you earn this term.\n";
+		} else {
+			if (needed <= grade_points("D") + EPSILON)
+				letter = 'D';
+			else if (needed <= grade_points("C") + EPSILON)
+				letter = 'C';
+			else if (needed <= grade_points("B") + EPSILON)
+				letter = 'B';
+			else
+				letter = 'A';
+			cout << "You need a " << needed << " average this term. All " << letter << "'s would get you there.\n";
+		}
+	}
+}
+
+void save_data(const string codes[], const int hours[], const string grades[], int count)
+{
+
+}
 
 
 
