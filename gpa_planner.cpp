@@ -183,6 +183,26 @@ int counts_in_gpa(string grade)
 	return grade == "A" || grade == "B" || grade == "C" || grade == "D" || grade == "F" || grade == "Z";
 }
 
+//shows transcript, "--" for grade points for grades that dont count in GPA so W or IP doesn't look like an F at 0
+void show_transcript(const string codes[], const int hours[], const string grades[], int count)
+{
+	int i;
+	if (count ==0) {
+		cout <<"\nNo courses to show.\n";
+		return;
+	}
+
+	cout << "\n" << left << setw(10) << "Course" << right << setw(9) << "Credits" << setw(7) << "Grade" << setw(16) << "Quality Points" << "\n";
+	cout << left << setw(10) << "------" << right << setw(9) << "-------" << setw(7) << "-----" << setw(16) << "--------------" << "\n";
+
+	for (i = 0; i < count; i++) {
+		cout << left << setw(10) << codes[i] << right << setw(9) << hours[i] << setw(7) << grades[i];
+		if (counts_in_gpa(grades[i]))
+			cout << setw(16) << hours[i] * grade_points(grades[i]) << "\n";
+		else
+			cout << setw(16) "--" << "\n";
+	}
+}
 
 
 
