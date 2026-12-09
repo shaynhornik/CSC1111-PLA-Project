@@ -47,6 +47,7 @@ void show_gpa_summary(const int hours[], const string grades[], int count);
 void run_term_planner(const int hours[], const string grades[], int count);
 void save_data(const string codes[], const int hours[], const string grades[], int count);
 
+// main function, displays menu and calls relevent functions for users choice
 int main (void)
 {
 	string codes[MAX_COURSES];
@@ -96,5 +97,51 @@ int main (void)
 
 	return 0;
 }
+
+//returns how many courses were loaded
+int load_courses(string codes[], int hours[], string grades[], int *skipped)
+{
+	ifstream in_file;
+	string code, grade;
+	int credit;
+	int count = 0;
+
+	*skipped = 0;
+
+	in_file.open(COURSE_FILE);
+	if (!in_file) {
+		cout << COURSE_FILE << " was not found. Starting with no sourses.\n";
+		return 0;
+	}
+
+	while (count < MAX_COURSES && in_file >> code >> credit >> grade) {
+		grade = to_upper(grade);
+		if (credit >= MIN_CREDIT_HOURS && credit <= MAX_CREDIT_HOURS && is_valid_grade(grade)) {
+			codes[count] = to_upper(code);
+			hours[count] = credit;
+			grades[count] = grade;
+			count++;
+		} else {
+			(*skipped)++;
+		}
+	}
+
+	if (count == MAX_COURSES && in_file >> code)
+		cout << "Warning: the course list is full. The rest of the file was not loaded.\n";
+
+	in_file.close();
+	return count;
+}
+
+
+
+
+
+
+
+
+
+
+
 
 
