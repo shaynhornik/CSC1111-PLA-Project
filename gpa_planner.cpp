@@ -133,8 +133,39 @@ int load_courses(string codes[], int hours[], string grades[], int *skipped)
 	return count;
 }
 
+// keeps asking until the user types a whole number from low to high
+int read_int(int low, int high)
+{
+	int number;
 
+	// cin >> will fail on letters, so we clear the error and throw out the bad line
+	while (!(cin >> number) || number < low || number > high) {
+		cin.clear();
+		cin.ignore(numeric_limits<streamsize>::max(), '\n');
+		cout << "Please enter a number from " << low << " to " << high << ": ";
+	}
+	return number;
+}
 
+//creating the equivilant of .upper() in pythen here in C++ by iterating over each char
+string to_upper(string text)
+{
+	int i;
+	for (i = 0; i < text.length(); i++)
+		text[i] = toupper(text[i]);
+	return text;
+}
+
+//checks if grade is valid
+int is_valid_grade(string grade)
+{
+	int i;
+	for (i=0; i < NUM_GRADE_CODES; i++) {
+		if (GRADE_CODES[i] == grade)
+			return 1;
+	}
+	return 0;
+}
 
 
 
