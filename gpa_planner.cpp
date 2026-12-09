@@ -265,7 +265,29 @@ int add_courses(string codes[], int hours[], string grades[], int count)
 	return count;
 }
 
-:wq
+//fills in the three totals and returns the GPA
+double calculate_totals(const int hours[], const string grades[], int count, int *quality_points, int *hours_attempted, int *hours_in_progress)
+{
+	int i;
+
+	*quality_points = 0;
+	*hours_attempted = 0;
+	*hours_in_progress = 0;
+
+	for (i = 0; i < count; i++) {
+		if (counts_in_gpa(grades[i])) {
+			*quality_points += hours[i] * grade_points(grades[i]);
+			*hours_attempted += hours[i];
+		}
+		if (grades[i] == IM_PROGRESS)
+			*hours_in_progress += hours[i];
+	}
+
+	if (*hours_attempted == 0)
+		return 0.0;
+	retuen (double)*quality_points / *hours_attempted;
+}
+
 
 
 
