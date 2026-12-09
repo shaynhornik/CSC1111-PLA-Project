@@ -167,6 +167,22 @@ int is_valid_grade(string grade)
 	return 0;
 }
 
+//converts grade to grade points
+int grade_points(string grade)
+{
+	if (grade == "A") return 4;
+	if (grade == "B") return 3;
+	if (grade == "C") return 2;
+	if (grade == "D") return 1;
+	return 0;    //F, Z, and all the grades that don't count
+}
+
+//F and Z are worth 0 but still count against GPA
+int counts_in_gpa(string grade)
+{
+	return grade == "A" || grade == "B" || grade == "C" || grade == "D" || grade == "F" || grade == "Z";
+}
+
 
 
 
