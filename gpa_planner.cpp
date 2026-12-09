@@ -34,7 +34,7 @@ const int GPA_SUMMARY = 3;
 const int TERM_PLANNER = 4;
 const int SAVE_AND_QUIT = 5;
 
-int load_ courses(string codes[], int hours[]. string grades[], int *skipped);
+int load_courses(string codes[], int hours[], string grades[], int *skipped);
 string to_upper(string text);
 int read_int(int low, int high);
 int is_valid_grade(string grade);
