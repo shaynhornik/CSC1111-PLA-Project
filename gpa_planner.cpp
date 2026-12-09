@@ -204,6 +204,68 @@ void show_transcript(const string codes[], const int hours[], const string grade
 	}
 }
 
+//returns new course count
+int add_courses(string codes[], int hours[], string grades[], int count)
+{
+	string code, grade;
+	int credit;
+	char answer;
+	int duplicate;
+	int i;
+
+	do {
+		if (count >= MAX_COURSES) {
+			cout << "The course list is full. No more courses can be added.\n";
+			return count;
+		}
+
+		do {
+			cout << "\nCourse code (example, CSC1111): ";
+			cin >> code;
+			code = to_upper(code);
+
+			duplicate = 0;
+			for (i = 0; i < count; i++) {
+				if (codes[i] == code)
+					duplicate = 1;
+			}
+			if (duplicate)
+				cout << "That course is already listed.";
+		} while (duplicate);
+
+		cout << "Credit hours (" << MIN_CREDIT_HOURS << "-" << MAX_CREDIT_HOURS << "): ";
+		credit = read_int(MIN_CREDIT_HOURS, MAX_CREDIT_HOURS);
+
+		cout << "Grade (example, B or IP): ";
+		cin >> grade;
+		grade = to_upper(grade);
+		while (!is_valid_grade(grade)) {
+			cout << "Not a Sinclair grade code. Valid codes:";
+			for (i = 0; i < NUM_GRADE_CODES; i++)
+				cout << " " << GRADE_CODES[i];
+			cout << "\nGrade: ";
+			cin >> grade;
+			grade = to_upper(grade);
+		}
+
+		codes[count] = code;
+		hours[count] = credit;
+		grades[count] = grade;
+		count++;
+		cout << code << " was added.\n";
+
+		do {
+			cout << "Add another course? (Y/N): ";
+			cin >> answer;
+			cin.ignore(numeric_limits<streamsize>::max(), '\n');
+			answer = toupper(answer);
+		} while (answer != 'Y' && answer != 'N');
+	} while (answer == 'Y');
+
+	return count;
+}
+
+:wq
 
 
 
