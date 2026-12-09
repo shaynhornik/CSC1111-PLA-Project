@@ -49,7 +49,52 @@ void save_data(const string codes[], const int hours[], const string grades[], i
 
 int main (void)
 {
+	string codes[MAX_COURSES];
+	int hours[MAX_COURSES];
+	string grades[MAX_COURSES];
+	int count;
+	int skipped;
+	int choice;
 
+	cout << "Sinclair GPA and Grade Planner\n";
+	cout << "================================";
+
+	count = load_courses(codes, hours, grades, &skipped);
+	cout << "Courses loaded: " << count << "\n";
+	if (skipped > 0)
+		cout << "Invalid lines skipped: " << skipped << "\n";
+
+	do {
+		cout <<"\n---------- MENU ----------\n";
+		cout << "1. View transcript\n";
+		cout << "2. Add a course\n";
+		cout << "3. GPA Summary\n";
+		cout << "4. Term planner\n";
+		cout << "5. Save and quit\\n";
+		cout << "Enter your choice(1-5): ";
+		choice = read_int(1, 5);
+
+		switch(choice) {
+		case VIEW_TRANSCRIPT:
+			show_transcript(codes, hours, grades, count);
+			break;
+		case ADD_COURSE:
+			count = add_courses(codes, hours, grades, count);
+			break;
+		case GPA_SUMMARY:
+			show_gpa_summary(hours, grades, count);
+			break;
+		case TERM_PLANNER:
+			run_term_planner(hours, grades, count);
+			break;
+		case SAVE_AND_QUIT:
+			save_data(codes, hours, grades, count);
+			cout << "Goodbye!\n";
+			break;
+		}
+	} while (choice != SAVE_AND_QUIT);
+
+	return 0;
 }
 
 
