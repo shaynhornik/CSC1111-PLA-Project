@@ -285,7 +285,25 @@ double calculate_totals(const int hours[], const string grades[], int count, int
 
 	if (*hours_attempted == 0)
 		return 0.0;
-	retuen (double)*quality_points / *hours_attempted;
+	return (double)*quality_points / *hours_attempted;
+}
+
+void show_gpa_summary(const int hours[], const string grades[], int count)
+{
+	int quality_points, hours_attempted, hours_in_progress;
+	double gpa;
+
+	gpa = calculate_totals(hours, grades, count, &quality_points, &hours_attempted, &hours_in_progress);
+
+	cout << "\nGPA Summary\n";
+	cout << "-----------\n";
+	cout << left << setw(18) << "Quality points:" << right << setw(4) << quality_points << "\n";
+	cout << left << setw(18) << "Hours attempted:" << right << setw(4) << hours_attempted << "\n";
+	cout << left << setw(18) << "Hours in progress:" << right << setw(4) << hours_in_progress << "\n";
+	if (hours_attempted > 0)
+		cout << left << setw(18) << "GPA:" << right << setw(4) << fixed << setprecision(2) << gpa << "\n";
+	else
+		cout << "GPA: No GPA yet. No completed courses count in the GPA.\n";
 }
 
 
