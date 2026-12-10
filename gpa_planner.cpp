@@ -362,7 +362,42 @@ void run_term_planner(const int hours[], const string grades[], int count)
 
 void save_data(const string codes[], const int hours[], const string grades[], int count)
 {
+	ofstream course_file, report_file;
+	int quality_points, hours_attempted, hours_in_progress;
+	double gpa;
+	int i;
 
+	course_file.open(COURSE_FILE);
+	if (!course_file) {
+		cout << "Error: could not open " << COURSE_FILE << ". Courses were not saved.\n";
+	} else {
+		for (i = 0; i < count; i++)
+			course_file << codes[i] << " " << hours[i] << " " << grades[i] << "\n";
+		course_file.close();
+		cout << count << " courses saved to " << COURSE_FILE << ".\n";
+	}
+
+	gpa = calculate_totals(hours, grades, count, &quality_points, &hours_attempted, &hours_in_progress);
+
+	report_file.open(REPORT_FILE);
+	if (!report_file) {
+		cout << "Error: could not open " << REPORT_FILE << ". The report was not written.\n";
+		return;
+	}
+
+	report_file << "Sinclair GPA Report\n";
+	report_file << "-------------------\n";
+	report_file << left << setw(18) << "Quality points:" << right << setw(4) << quality_points << "\n";
+	report_file << left << setw(18) << "Hours attempted:" << right << setw(4) << hours_attempted << "\n";
+	report_file << left << setw(18) << "Hours in progress" << right << setw(4) << hours_in_progress << "\n";
+	report_file << left << setw(18) << "GPA:" << right << setw(4);
+	if (hours_attempted > 0)
+		report_file << fixed << setprecision(2) << gpa << "\n";
+	else
+		report_file << "N/A\n";
+
+	report_file.close();
+	cout << "GPA summary written to " << REPORT_FILE << ".\n";
 }
 
 
