@@ -114,7 +114,14 @@ int load_courses(string codes[], int hours[], string grades[], int *skipped)
 		return 0;
 	}
 
-	while (count < MAX_COURSES && in_file >> code >> credit >> grade) {
+	while (count < MAX_COURSES && in_file >> code) {
+		//credit hours weren't a number: skip the rest of this line and keep going
+		if (!(in_file >> credit >> grade)) {
+			in_file.clear();
+			in_file.ignore(numeric_limits<streamsize>::max(), '\n');
+			(*skipped)++;
+			continue;
+		}
 		grade = to_upper(grade);
 		if (credit >= MIN_CREDIT_HOURS && credit <= MAX_CREDIT_HOURS && is_valid_grade(grade)) {
 			codes[count] = to_upper(code);
