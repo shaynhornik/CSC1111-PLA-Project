@@ -47,7 +47,7 @@ void show_gpa_summary(const int hours[], const string grades[], int count);
 void run_term_planner(const int hours[], const string grades[], int count);
 void save_data(const string codes[], const int hours[], const string grades[], int count);
 
-// main function, displays menu and calls relevent functions for users choice
+// main function, displays menu and calls relevant functions for user's choice
 int main (void)
 {
 	string codes[MAX_COURSES];
@@ -58,7 +58,7 @@ int main (void)
 	int choice;
 
 	cout << "Sinclair GPA and Grade Planner\n";
-	cout << "================================";
+	cout << "==============================\n";
 
 	count = load_courses(codes, hours, grades, &skipped);
 	cout << "Courses loaded: " << count << "\n";
@@ -110,7 +110,7 @@ int load_courses(string codes[], int hours[], string grades[], int *skipped)
 
 	in_file.open(COURSE_FILE);
 	if (!in_file) {
-		cout << COURSE_FILE << " was not found. Starting with no sourses.\n";
+		cout << COURSE_FILE << " was not found. Starting with no courses.\n";
 		return 0;
 	}
 
@@ -147,7 +147,7 @@ int read_int(int low, int high)
 	return number;
 }
 
-//creating the equivilant of .upper() in pythen here in C++ by iterating over each char
+//creating the equivalent of .upper() in python here in C++ by iterating over each char
 string to_upper(string text)
 {
 	int i;
@@ -183,7 +183,7 @@ int counts_in_gpa(string grade)
 	return grade == "A" || grade == "B" || grade == "C" || grade == "D" || grade == "F" || grade == "Z";
 }
 
-//shows transcript, "--" for grade points for grades that dont count in GPA so W or IP doesn't look like an F at 0
+//shows transcript, "--" for grade points for grades that don't count in GPA so W or IP doesn't look like an F at 0
 void show_transcript(const string codes[], const int hours[], const string grades[], int count)
 {
 	int i;
@@ -389,7 +389,7 @@ void save_data(const string codes[], const int hours[], const string grades[], i
 	report_file << "-------------------\n";
 	report_file << left << setw(18) << "Quality points:" << right << setw(4) << quality_points << "\n";
 	report_file << left << setw(18) << "Hours attempted:" << right << setw(4) << hours_attempted << "\n";
-	report_file << left << setw(18) << "Hours in progress" << right << setw(4) << hours_in_progress << "\n";
+	report_file << left << setw(18) << "Hours in progress:" << right << setw(4) << hours_in_progress << "\n";
 	report_file << left << setw(18) << "GPA:" << right << setw(4);
 	if (hours_attempted > 0)
 		report_file << fixed << setprecision(2) << gpa << "\n";
